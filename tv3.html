@@ -9,14 +9,10 @@
 <link rel="apple-touch-icon" href="icon.png">
 <title>Фастфуд</title>
 <style>
-  html, body { margin: 0; padding: 0; background: #0a0a0a; height: 100%; overflow: hidden; }
-  .frame-holder {
-    position: fixed;
-    left: 0; right: 0; top: 0; bottom: 0;
-  }
+  html, body { margin: 0; padding: 0; background: #0a0a0a; }
   iframe {
     width: 100%;
-    height: 100%;
+    height: 4000px;   /* запас по высоте контента */
     border: 0;
     display: block;
     touch-action: auto;
@@ -24,20 +20,6 @@
 </style>
 </head>
 <body>
-<div class="frame-holder">
   <iframe id="app" src="https://script.google.com/macros/s/AKfycbyYCj2Q6KRIiuBgvUgQfA6YYzugBBw5zUoXEFMAiNoZsDuhD4TZB2kUVcGc8x229wsA8w/exec?page=fastfood" allow="geolocation"></iframe>
-</div>
-<script>
-  function fit() {
-    var f = document.getElementById('app');
-    var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    f.style.height = h + 'px';
-  }
-  window.addEventListener('resize', fit);
-  if (window.visualViewport) {
-    window.visualViewport.addEventListener('resize', fit);
-  }
-  fit();
-</script>
 </body>
 </html>
